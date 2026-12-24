@@ -327,7 +327,7 @@ bundle install
 bundle exec jekyll serve
 
 # Or use the dev config (if you have one)
-bundle exec jekyll serve --config _config.yml,_config.dev.yml
+bundle exec jekyll serve
 
 # Server will run at http://localhost:4000
 # Press Ctrl+C to stop

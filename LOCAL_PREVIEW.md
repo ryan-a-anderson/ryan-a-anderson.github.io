@@ -95,8 +95,7 @@ bundle exec jekyll serve
 # With live reload (rebuilds on file changes)
 bundle exec jekyll serve --livereload
 
-# Use development config (if you have _config.dev.yml)
-bundle exec jekyll serve --config _config.yml,_config.dev.yml
+bundle exec jekyll serve
 
 # Serve on a different port
 bundle exec jekyll serve --port 4001

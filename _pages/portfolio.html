@@ -1,14 +1,11 @@
 ---
-layout: archive
-title: "Portfolio"
+title: "Course notes"
 permalink: /portfolio/
-author_profile: true
+description: "Course notes on reinforcement learning, statistics, numerical analysis and real analysis."
 ---
-
-{% include base_path %}
-
-
-{% for post in site.portfolio %}
-  {% include archive-single.html %}
-{% endfor %}
-
+{%- assign notes = site.portfolio | sort: "date" | reverse %}
+<ul class="dated">
+{%- for n in notes %}
+<li><time datetime="{{ n.date | date: '%Y-%m-%d' }}">{{ n.date | date: "%b %Y" }}</time><a href="{{ n.url | relative_url }}">{{ n.title }}</a></li>
+{%- endfor %}
+</ul>

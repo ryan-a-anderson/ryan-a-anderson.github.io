@@ -1,0 +1,6 @@
+{%- assign talks = site.talks | sort: "date" | reverse %}
+<ul class="dated">
+{%- for t in talks %}
+<li><time datetime="{{ t.date | date: '%Y-%m' }}">{{ t.date | date: "%b %Y" }}</time><span>{{ t.type }}, <a href="{{ t.url | relative_url }}">{{ t.venue }}</a></span></li>
+{%- endfor %}
+</ul>

@@ -1,18 +1,5 @@
-# main links links
-main:
-  - title: "Home"
-    url: /
-  - title: "Publications"
-    url: /publications/
-  - title: "Talks"
-    url: /talks/    
-  - title: "Teaching"
-    url: /teaching/    
-  - title: "Portfolio"
-    url: /portfolio/
-  - title: "Blog Posts"
-    url: /year-archive/
-  - title: "Personal"
-    url: /personal/
-  - title: "CV"
-    url: /cv/
+- {title: Research, url: /publications/}
+- {title: Blog, url: /year-archive/}
+- {title: Notes, url: /portfolio/}
+- {title: Teaching, url: /teaching/}
+- {title: CV, url: /cv/}
