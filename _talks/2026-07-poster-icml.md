@@ -4,7 +4,7 @@ collection: talks
 type: "Poster"
 permalink: /talks/2026-07-poster-icml
 venue: "International Conference on Machine Learning (ICML), Seoul"
-date: 2026-07-01
+date: 2026-07-07
 location: "Seoul, South Korea"
 ---
 

@@ -1,0 +1,12 @@
+# The home page and the CV both read this list.
+- name: "M2Bench"
+  years: "2026"
+  text: "A benchmark dataset that measures how well large language models solve problems in Macaulay2, a computer algebra system. This project is in progress."
+- name: "French Revolutionary Wars map"
+  years: "2026"
+  url: "https://claude.ai/artifact/6TfVcsa6jPLQim6MHMZ9bK"
+  text: "An interactive map of battles, routes and territories, which I made with Claude."
+- name: "Macaulay2 package for matrix completion"
+  years: "2025"
+  url: "/rigidity-theory/"
+  text: "At the Macaulay2 workshop at Tulane University, I contributed to a package that checks whether an incomplete matrix is finitely completable up to a given rank."

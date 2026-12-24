@@ -1,0 +1,5 @@
+<ul class="dated">
+{%- for p in site.data.projects %}
+<li><span class="muted">{{ p.years }}</span><span>{% if p.url %}<a href="{% if p.url contains '://' %}{{ p.url }}{% else %}{{ p.url | relative_url }}{% endif %}">{{ p.name }}</a>{% else %}<strong>{{ p.name }}</strong>{% endif %}. {{ p.text }}</span></li>
+{%- endfor %}
+</ul>

@@ -21,6 +21,10 @@ BA. Major in Mathematics, second major in History
 
 Ryan A. Anderson and Guido Montúfar. [The Value Function Semi-Algebraic Set in Partially Observable Markov Decision Processes](https://openreview.net/forum?id=l94JabCBGL). *International Conference on Machine Learning (ICML)*, 2026.
 
+## Projects
+
+{% include projects.html %}
+
 ## Talks and posters
 
 {% include talks.html %}
