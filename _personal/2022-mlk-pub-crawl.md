@@ -70,4 +70,4 @@ As Deng advised, 韬光养晦 (bide your time, hide your strength), for the marq
 
 # MJ "I'm Back"
 
-![Michael Jordan I'm Back](/images/pub-crawl/IMG_3384.heic)
+![Michael Jordan I'm Back](/images/pub-crawl/IMG_3384.jpg)

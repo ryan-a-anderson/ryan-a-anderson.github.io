@@ -1,0 +1,32 @@
+---
+layout: default
+---
+<div class="bio">
+{{ content }}
+</div>
+
+<section>
+<h2>Publications</h2>
+{% include publications.html %}
+</section>
+
+<section>
+<h2>Talks and posters</h2>
+{% include talks.html %}
+</section>
+
+<section>
+<h2>Software and data</h2>
+{% include projects.html %}
+</section>
+
+<section>
+<h2>Research notes</h2>
+{%- assign notes = site.posts | where: "research", true %}
+<ul class="dated">
+{%- for post in notes %}
+<li><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %Y" }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+{%- endfor %}
+</ul>
+<p><a href="{{ '/year-archive/' | relative_url }}">All blog posts</a></p>
+</section>

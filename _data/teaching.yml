@@ -1,0 +1,8 @@
+# The Teaching page and the CV page both read this list.
+- {number: STATS 102C, title: "Introduction to Monte Carlo Methods", terms: "Fall 2026", url: /teaching/2026-fall-stats-102c}
+- {number: STATS 102B, title: "Introduction to Computation and Optimization for Statistics", terms: "Spring 2026", url: /teaching/2026-spring-stats-102b}
+- {number: STATS 102A, title: "Introduction to Computational Statistics with R", terms: "Summer 2025, Winter 2026", url: /teaching/2026-winter-stats-102a}
+- {number: STATS 101C, title: "Introduction to Statistical Models and Data Mining", terms: "Summer 2024"}
+- {number: STATS 20, title: "Introduction to Statistical Programming with R", terms: "Fall 2024"}
+- {number: STATS 13, title: "Introduction to Statistical Methods for Life and Health Sciences", terms: "Winter 2025"}
+- {number: STATS 10, title: "Introduction to Statistical Reasoning", terms: "Fall 2023, Winter 2024, Spring 2025"}

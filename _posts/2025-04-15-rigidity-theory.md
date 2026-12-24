@@ -1,4 +1,5 @@
 ---
+research: true
 title: "Notes on the Rigidity Problem in Graphs"
 author: "Ryan Anderson"
 date: '2025-04-15'
@@ -8,34 +9,34 @@ output: html_document
 
 ## Testing for Rigidity in Graphs
 
-Let $(G,p)$ be a $d$-framework: we have $G$ a graph with $V(G) = [n]$ and an embedding map $p: [n] \to \mathbb{R}^d$.
+Let $$(G,p)$$ be a $$d$$-framework: we have $$G$$ a graph with $$V(G) = [n]$$ and an embedding map $$p: [n] \to \mathbb{R}^d$$.
 
-We say a $d$-framework $(G,q)$ is _equivalent_ to another $d$-framework $(G,p)$ if $\|q(u)-q(v)\| = \|p(u)-p(v)\| \forall uv \in E(G)$. 
-We say two $d$-frameworks are congruent if the distances are equal for all vertices, not just all edges. Put another way, congruence implies that the edge lengths determine the non-edge lengths.
+We say a $$d$$-framework $$(G,q)$$ is _equivalent_ to another $$d$$-framework $$(G,p)$$ if $$\|q(u)-q(v)\| = \|p(u)-p(v)\| \forall uv \in E(G)$$. 
+We say two $$d$$-frameworks are congruent if the distances are equal for all vertices, not just all edges. Put another way, congruence implies that the edge lengths determine the non-edge lengths.
 
-We call a $d$-framework _globally rigid_ if all equivalent frameworks are congruent.
+We call a $$d$$-framework _globally rigid_ if all equivalent frameworks are congruent.
 
-Trivially, the complete graph on $n$ nodes $K_n$ is globally rigid for all choices of embedding map $p$.
+Trivially, the complete graph on $$n$$ nodes $$K_n$$ is globally rigid for all choices of embedding map $$p$$.
 
-Let $R(G,p)$ be the _rigidity matrix_ of $(G,p)$, i.e. half the Jacobian of the distance map at $p$.
-A _stress_ is a vector $w \in \mathbb{R}^{E(G)}$ such that $wR(G,p) = 0$.
+Let $$R(G,p)$$ be the _rigidity matrix_ of $$(G,p)$$, i.e. half the Jacobian of the distance map at $$p$$.
+A _stress_ is a vector $$w \in \mathbb{R}^{E(G)}$$ such that $$wR(G,p) = 0$$.
 
-The corresponding _stress matrix_ $\Omega$ is the matrix such that $\Omega_{i, j} = w_{ij} \forall ij \in E(G)$, with $\Omega_{i,j} = 0$ if $i \neq j$ and $ij \not \in E(G)$, and $\Omega_{i,j} = \sum_{ij \in E} -w_{ij}$.
+The corresponding _stress matrix_ $$\Omega$$ is the matrix such that $$\Omega_{i, j} = w_{ij} \forall ij \in E(G)$$, with $$\Omega_{i,j} = 0$$ if $$i \neq j$$ and $$ij \not \in E(G)$$, and $$\Omega_{i,j} = \sum_{ij \in E} -w_{ij}$$.
 
-Note: the rank of a stress matrix is at most $n-d-1$. In fact, the existence of a stress matrix of maximal rank is equivalent to the framework being globally rigid! However, this relation only works for each choice of embedding map $p$. To get the relation generically, we need another condition, as shown below.
+Note: the rank of a stress matrix is at most $$n-d-1$$. In fact, the existence of a stress matrix of maximal rank is equivalent to the framework being globally rigid! However, this relation only works for each choice of embedding map $$p$$. To get the relation generically, we need another condition, as shown below.
 
-**Theorem**: G is _generically globally $d$-rigid_ iff every generic $d$-framework $(G,p)$ has a max-rank stress matrix.
+**Theorem**: G is _generically globally $$d$$-rigid_ iff every generic $$d$$-framework $$(G,p)$$ has a max-rank stress matrix.
 
 <img width="529" alt="image" src="https://github.com/user-attachments/assets/8bba61fc-29b6-4784-8152-1b69acac56c8" caption="Figure from Connelly (2004) https://link.springer.com/article/10.1007/s00454-004-1124-4"/>
 
 ## Finitely Completable Matrices of Rank R
 The rigidity theory of graphs is a lovely interpretation of an essentially physical concept in algebraic terms. It turns out by use of a clever analogy we can extend this rigidity theory to other mathematical settings – in particular, rigidity theory is useful in the algebraic matrix completion question.
 
-Any $m \times n$ matrix can be associated with a bipartite graph, where we have two vertex sets, one enumerating the rows and one the columns. [Tai-Danae Bradley's blog](https://www.math3ma.com/blog/matrices-probability-graphs) has a really nice post on this with great graphics.
+Any $$m \times n$$ matrix can be associated with a bipartite graph, where we have two vertex sets, one enumerating the rows and one the columns. [Tai-Danae Bradley's blog](https://www.math3ma.com/blog/matrices-probability-graphs) has a really nice post on this with great graphics.
 
 https://cdn.prod.website-files.com/5b1d427ae0c922e912eda447/5c7ed4bcea0c9faeafe61466_pic1.jpg![image](https://github.com/user-attachments/assets/09f8893e-128c-4dac-a8d9-4fa38fac37ef)
 
-Incomplete matrices, i.e. matrices where there are some unspecified entries, have been of interest for a long time in statistics. The most famous example is [the Netflix problem](https://krishnaswamylab.github.io/tutorial/imputation_and_netflix/), where we have $N$ users scoring $M$ movies, but not every user has seen every movie, so our matrix is incomplete. We seek clever choices of completions for this matrix that allow us to estimate what unseen movies users might best like. A common choice of clever completion is to make the matrix low-rank, so that we can think about each score as arising from some product of low-rank matrices, which may correspond to each user's thoughts about a genre, etc.
+Incomplete matrices, i.e. matrices where there are some unspecified entries, have been of interest for a long time in statistics. The most famous example is [the Netflix problem](https://krishnaswamylab.github.io/tutorial/imputation_and_netflix/), where we have $$N$$ users scoring $$M$$ movies, but not every user has seen every movie, so our matrix is incomplete. We seek clever choices of completions for this matrix that allow us to estimate what unseen movies users might best like. A common choice of clever completion is to make the matrix low-rank, so that we can think about each score as arising from some product of low-rank matrices, which may correspond to each user's thoughts about a genre, etc.
 
 https://krishnaswamylab.github.io/img/how_to_single_cell/user_rankings.matrix.png![image](https://github.com/user-attachments/assets/27705309-2254-4b3e-b52c-d7da20a029d5)
 
@@ -44,9 +45,9 @@ For incomplete matrices, we generate the associated bipartite graph by adding an
 
 If we carefully calculate the rigidity matrix of the bipartite graph resulting from an incomplete matrix, we can obtain conditions for the matrix to be finitely completable at a given rank. By finitely completable of a given rank, I mean that there are only finitely many choices of completions of the missing entries which would result in the final matrix having the desired rank. This is not a very common situation – in general, there might be 0 or infinitely many choices of completions which would result in the final matrix having some rank. 
 
-In particular, a nonsymmetric matrix $A \in \mathbb{C}^{m \times n} is finitely completable at rank $r$ if the rank of its rigidity matrix is equal to $r(m+n - r)$.
+In particular, a nonsymmetric matrix $$A \in \mathbb{C}^{m \times n}$$ is finitely completable at rank $$r$$ if the rank of its rigidity matrix is equal to $$r(m+n - r)$$.
 
-During the Macaulay2 conference at Tulane, I contributed to a package in M2 for checking whether a nonsymmetric incomplete matrix, passed to the function as a bipartite graph, was finitely completable up to a given rank $r$.
+During the Macaulay2 conference at Tulane, I contributed to a package in M2 for checking whether a nonsymmetric incomplete matrix, passed to the function as a bipartite graph, was finitely completable up to a given rank $$r$$.
 
 ````{verbatim}
 ```{macaulay2, eval = FALSE}
@@ -133,7 +134,7 @@ condition = r*(n + m - r)
 ## Other Interesting Notes
 In addition to the above work on rigidity theory done during the workshop at Tulane, I learned some other fun stuff.
 
-There was some discussion of [Strassen's algorithm for matrix multiplication](https://en.wikipedia.org/wiki/Strassen_algorithm). Normally, $2 \times 2$ matrix multiplication requires 8 multiplications and 4 additions. Strassen was interested in proving that this was minimal in the number of multiplications – instead, he found a way to do it in 7 multiplications, but many more additions. This was mostly interesting from a representation theory point of view, but Strassen figured computation people would like it too, and so wrote out the derivation in elementary terms. It turns out to be way better – the basic matrix multiplication algorithm requires $O(n^3)$ steps, but because we only need to do 7 multiplications for each $2 \times 2$ minor multiplication, Strassen's algorithm does it in $O(n^{log_2 7}) = O(n^{2.81})$. Pretty sweet!
+There was some discussion of [Strassen's algorithm for matrix multiplication](https://en.wikipedia.org/wiki/Strassen_algorithm). Normally, $$2 \times 2$$ matrix multiplication requires 8 multiplications and 4 additions. Strassen was interested in proving that this was minimal in the number of multiplications – instead, he found a way to do it in 7 multiplications, but many more additions. This was mostly interesting from a representation theory point of view, but Strassen figured computation people would like it too, and so wrote out the derivation in elementary terms. It turns out to be way better – the basic matrix multiplication algorithm requires $$O(n^3)$$ steps, but because we only need to do 7 multiplications for each $$2 \times 2$$ minor multiplication, Strassen's algorithm does it in $$O(n^{log_2 7}) = O(n^{2.81})$$. Pretty sweet!
 
 John Cobb, who's a postdoc at Auburn, also told me about another example of the algebraic perspective of physical phenomena – these are multiple oscillators on graphs. Multiple (or coupled) oscillators set up near each other exhibit [really strange resonant behaviors](https://arxiv.org/pdf/2203.03152), and will often fall in-phase with each other. An interesting question for any setup of coupled oscillators is which kinds of exotic modes you can generate.
 

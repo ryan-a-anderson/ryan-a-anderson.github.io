@@ -1,5 +1,5 @@
 ---
-title: "The Value Function Semi-Algebraic Set in Reinforcement Learning"
+title: "A Quantifier-Free Description of the Semi-Algebraic Set of Value Functions in Reinforcement Learning"
 collection: talks
 type: "Poster"
 permalink: /talks/2026-04-25-poster-socams

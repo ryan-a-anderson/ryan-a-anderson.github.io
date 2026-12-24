@@ -82,7 +82,7 @@ So $$R$$ is the measurement noise covariance — basically, how much we trust th
 ## Deriving the Kalman Filter Update
 
 We start in the linear–Gaussian world.  
-At time \(t\), we have a latent state and a noisy observation:
+At time $$t$$, we have a latent state and a noisy observation:
 
 $$
 x_t \in \mathbb{R}^n, \qquad z_t \in \mathbb{R}^m.
@@ -135,7 +135,7 @@ $$
 + \frac{1}{2}(x_t - \hat{x}_{t|t-1})^\top P_{t|t-1}^{-1}(x_t - \hat{x}_{t|t-1}) + c.
 $$
 
-Expand and collect quadratic and linear terms in \(x_t\):
+Expand and collect quadratic and linear terms in $$x_t$$:
 
 $$
 -\log p(x_t \mid z_{1:t})
@@ -153,7 +153,7 @@ $$
 P_{t|t}^{-1}\hat{x}_{t|t} = P_{t|t-1}^{-1}\hat{x}_{t|t-1} + H^\top R^{-1} z_t.
 $$
 
-Multiply through by \(P_{t|t}\) and apply the **Woodbury identity**:
+Multiply through by $$P_{t\vert t}$$ and apply the **Woodbury identity**:
 
 $$
 (P_{t|t-1}^{-1} + H^\top R^{-1} H)^{-1}
@@ -194,7 +194,7 @@ $$
 
 ### 4. Conditioning View (Compact Proof)
 
-An alternative is to view \((x_t, z_t)\) jointly as Gaussian:
+An alternative is to view $$(x_t, z_t)$$ jointly as Gaussian:
 
 $$
 \begin{pmatrix} x_t \\ z_t \end{pmatrix}
@@ -211,7 +211,7 @@ H P_{t|t-1} & H P_{t|t-1}H^\top + R
 \right).
 $$
 
-Conditioning a joint Gaussian on \(z_t\) gives directly:
+Conditioning a joint Gaussian on $$z_t$$ gives directly:
 
 $$
 \hat{x}_{t|t} = \hat{x}_{t|t-1} + P_{t|t-1}H^\top(H P_{t|t-1}H^\top + R)^{-1}(z_t - H \hat{x}_{t|t-1}),
@@ -245,7 +245,7 @@ $$
 ### 6. Notes
 
 - This derivation applies to any linear Gaussian system—constant velocity, constant acceleration, or higher-order motion.  
-- Only \(F, Q, H, R\) change depending on how you model dynamics.
+- Only $$F, Q, H, R$$ change depending on how you model dynamics.
 - The algebra is the same: Gaussian prior × Gaussian likelihood → Gaussian posterior.  
 That’s the essence of the Kalman filter.
 
@@ -271,7 +271,7 @@ H P_{t|t-1} & H P_{t|t-1} H^\top + R
 \right).
 $$
 
-Then conditioning on an observed \(z_t\) is a simple linear algebra fact:
+Then conditioning on an observed $$z_t$$ is a simple linear algebra fact:
 
 $$
 x_t \mid z_t \;\sim\;
@@ -304,9 +304,9 @@ There’s a deeper way to see it.
 The Kalman filter performs an **orthogonal projection** in the geometry defined by the covariance (or precision) matrix.  
 Each update step says:
 
-> take the prior mean \( \hat{x}_{t|t-1} \),  
-> move it as little as possible (in the Mahalanobis norm defined by \(P_{t|t-1}^{-1}\))  
-> so that the measurement constraint \( Hx_t \approx z_t \) is satisfied up to noise \(R\).
+> take the prior mean $$\hat{x}_{t\vert t-1}$$,  
+> move it as little as possible (in the Mahalanobis norm defined by $$P_{t\vert t-1}^{-1}$$)  
+> so that the measurement constraint $$Hx_t \approx z_t$$ is satisfied up to noise $$R$$.
 
 Formally, it’s the minimizer of the quadratic cost
 

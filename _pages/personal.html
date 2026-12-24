@@ -1,14 +1,12 @@
 ---
-layout: archive
 title: "Personal"
 permalink: /personal/
-author_profile: true
+description: "The annual pub crawl in Williamsburg, Brooklyn."
 ---
-
-{% include base_path %}
-
-<p>A collection of personal writing, mostly documenting the annual MLK weekend pub crawl in Williamsburg, Brooklyn.</p>
-
-{% for post in site.personal %}
-  {% include archive-single.html %}
-{% endfor %}
+<p>These pages document the annual pub crawl on MLK weekend in Williamsburg, Brooklyn.</p>
+{%- assign items = site.personal | sort: "date" | reverse %}
+<ul class="dated">
+{%- for p in items %}
+<li><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%b %Y" }}</time><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+{%- endfor %}
+</ul>

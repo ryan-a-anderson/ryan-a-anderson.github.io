@@ -1,0 +1,5 @@
+<ul class="courses">
+{%- for c in site.data.teaching %}
+<li><strong>{{ c.number }}</strong> {% if c.url %}<a href="{{ c.url | relative_url }}">{{ c.title }}</a>{% else %}{{ c.title }}{% endif %}<br><span class="muted">{{ c.terms }}</span></li>
+{%- endfor %}
+</ul>

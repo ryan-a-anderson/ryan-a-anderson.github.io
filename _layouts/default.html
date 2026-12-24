@@ -1,34 +1,53 @@
----
-layout: compress
----
-
-{% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-    <!-- Add this in your layout file (e.g., _layouts/default.html) within the <head> section -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf_viewer.min.css" />
-  </head>
-
-  <body>
-
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
-
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-
-  </body>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if page.url == "/" %}{% assign head_title = site.title %}{% else %}{% assign head_title = page.title | append: " | " | append: site.title %}{% endif %}
+{%- assign head_desc = page.description | default: page.summary | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 200 %}
+{%- if head_desc contains "$" or head_desc contains "\(" or head_desc == "" %}{% assign head_desc = site.description %}{% endif %}
+<title>{{ head_title | escape }}</title>
+<meta name="description" content="{{ head_desc | escape }}">
+<link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:description" content="{{ head_desc | escape }}">
+<meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:image" content="{{ '/images/ryan-anderson.jpg' | absolute_url }}">
+<link rel="icon" href="{{ '/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title }}">
+<link rel="preload" href="{{ '/assets/fonts/stix-two-text-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+{%- assign has_math = false %}
+{%- if content contains "$" or content contains "\(" or content contains "\[" %}{% assign has_math = true %}{% endif %}
+{%- if has_math and page.math != false %}
+{% include math.html %}
+{%- endif %}
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="wrap">
+{%- if page.url == "/" %}
+<header class="intro">
+<div>
+<h1>{{ site.title }}</h1>
+<p class="muted">Department of Statistics and Data Science, UCLA<br><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
+</div>
+<img src="{{ '/images/ryan-anderson.jpg' | relative_url }}" width="132" height="132" alt="Ryan Anderson holding a pink coffee cup">
+</header>
+{%- else %}
+<header class="sitename"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></header>
+{%- endif %}
+<nav aria-label="Main">
+{%- for item in site.data.navigation %}
+<a href="{{ item.url | relative_url }}"{% if page.url == item.url or page.section_url == item.url %} aria-current="{% if page.url == item.url %}page{% else %}true{% endif %}"{% endif %}>{{ item.title }}</a>
+{%- endfor %}
+<a href="https://github.com/{{ site.author.github }}">GitHub</a>
+</nav>
+<main id="content">
+{{ content }}
+</main>
+<footer><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></footer>
+</div>
+</body>
 </html>

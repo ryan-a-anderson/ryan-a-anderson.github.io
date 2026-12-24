@@ -1,0 +1,10 @@
+{%- assign pubs = site.publications | sort: "date" | reverse %}
+{%- for p in pubs %}
+<div class="pub">
+<p><a href="{{ p.paperurl | default: p.url }}">{{ p.title }}</a><br>{{ p.authors }}. <em>{{ p.venue }}</em>, {{ p.date | date: "%Y" }}.</p>
+{%- unless include.short %}
+<p>{{ p.summary }}</p>
+<p>{% for l in p.links %}<a href="{{ l.url }}">{{ l.name }}</a>, {% endfor %}<a href="{{ p.url | relative_url }}#bibtex">BibTeX</a></p>
+{%- endunless %}
+</div>
+{%- endfor %}

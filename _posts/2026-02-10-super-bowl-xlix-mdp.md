@@ -20,20 +20,20 @@ This is a question we can answer with math. The end of a football game, with a f
 
 A **Markov decision process** (MDP) is a framework for modeling sequential decision-making under uncertainty. It consists of:
 
-- A set of **states** $\mathcal{S}$
-- A set of **actions** $\mathcal{A}$
-- **Transition probabilities** $P(s' \mid s, a)$: the probability of moving to state $s'$ given you're in state $s$ and take action $a$
-- A **reward function** $R(s)$: here, 1 for a touchdown and 0 for a turnover
+- A set of **states** $$\mathcal{S}$$
+- A set of **actions** $$\mathcal{A}$$
+- **Transition probabilities** $$P(s' \mid s, a)$$: the probability of moving to state $$s'$$ given you're in state $$s$$ and take action $$a$$
+- A **reward function** $$R(s)$$: here, 1 for a touchdown and 0 for a turnover
 
 The Markov property says the future depends only on the current state, not the path that got you there. This is a natural fit for football: given the down, distance, clock, and timeouts, the history of how you got there is irrelevant to your optimal decision going forward.
 
-The goal is to find a **policy** $\pi^* : \mathcal{S} \to \mathcal{A}$ that maximizes the expected reward from every state. The value of a state under optimal play satisfies the **Bellman equation**:
+The goal is to find a **policy** $$\pi^* : \mathcal{S} \to \mathcal{A}$$ that maximizes the expected reward from every state. The value of a state under optimal play satisfies the **Bellman equation**:
 
 $$
 V^*(s) = \max_{a \in \mathcal{A}} \sum_{s' \in \mathcal{S}} P(s' \mid s, a) \, V^*(s').
 $$
 
-For terminal states, $V^*(\text{touchdown}) = 1$ and $V^*(\text{turnover}) = 0$.
+For terminal states, $$V^*(\text{touchdown}) = 1$$ and $$V^*(\text{turnover}) = 0$$.
 
 ## Modeling the Seahawks' Drive
 
@@ -47,11 +47,11 @@ $$
 
 where:
 
-- **Down** $\in \{2, 3, 4\}$ (they start on 2nd down)
-- **Timeouts remaining** $\in \{0, 1\}$
-- **Time remaining** $\in \{1, 2, 3\}$ (discretized into units, roughly 5--10 seconds each; $t = 3$ corresponds to ~26 seconds)
+- **Down** $$\in \{2, 3, 4\}$$ (they start on 2nd down)
+- **Timeouts remaining** $$\in \{0, 1\}$$
+- **Time remaining** $$\in \{1, 2, 3\}$$ (discretized into units, roughly 5--10 seconds each; $$t = 3$$ corresponds to ~26 seconds)
 
-This gives us $3 \times 2 \times 3 = 18$ non-terminal states, plus two terminal states: **Touchdown** (win) and **Turnover** (loss --- encompassing interceptions, fumbles, turnover on downs, and time expiring).
+This gives us $$3 \times 2 \times 3 = 18$$ non-terminal states, plus two terminal states: **Touchdown** (win) and **Turnover** (loss --- encompassing interceptions, fumbles, turnover on downs, and time expiring).
 
 ### Actions
 
@@ -91,7 +91,7 @@ This means the *failure mode* of a pass is much cheaper than the failure mode of
 
 ## Solving the MDP
 
-We solve for $V^*$ by **value iteration**: initialize all state values to 0, set terminal values, and iterate the Bellman equation until convergence.
+We solve for $$V^*$$ by **value iteration**: initialize all state values to 0, set terminal values, and iterate the Bellman equation until convergence.
 
 ```python
 def value_iteration(trans_fn, epsilon=1e-12, max_iters=1000):
@@ -127,7 +127,7 @@ With 18 states and 2 actions, this converges immediately. The output is a comple
 
 Here is the optimal action and win probability for every state:
 
-| State | $V^*(s)$ | Optimal Action | $Q(\text{run})$ | $Q(\text{pass})$ |
+| State | $$V^*(s)$$ | Optimal Action | $$Q(\text{run})$$ | $$Q(\text{pass})$$ |
 |:------|:--------:|:--------------:|:----------------:|:-----------------:|
 | 2nd & Goal, 1 TO, ~26s | 84.30% | **Pass** | 84.15% | 84.30% |
 | 2nd & Goal, 1 TO, ~12-19s | 81.00% | Pass | 78.75% | 81.00% |
@@ -138,7 +138,7 @@ Here is the optimal action and win probability for every state:
 
 The **optimal policy for the Seahawks' actual situation** --- 2nd and goal, 1 timeout, 26 seconds --- is to **pass**.
 
-But just barely. $Q(\text{pass}) = 84.30\%$ vs. $Q(\text{run}) = 84.15\%$, a margin of 0.15 percentage points. The decision is essentially a coin flip in expectation, which is itself a powerful finding.
+But just barely. $$Q(\text{pass}) = 84.30\%$$ vs. $$Q(\text{run}) = 84.15\%$$, a margin of 0.15 percentage points. The decision is essentially a coin flip in expectation, which is itself a powerful finding.
 
 ### Strategy Comparison
 
@@ -158,9 +158,9 @@ The optimal sequence is: **Pass** on 2nd → **Run** on 3rd → **Run** on 4th.
 
 The single-play numbers suggest running is obviously better. But consider what happens when the play *fails*:
 
-**Failed run on 2nd down (35% chance):** The clock keeps running. Seattle burns their only timeout. Next state: 3rd down, 0 timeouts, $t = 2$. Win probability from here: **69.00%**.
+**Failed run on 2nd down (35% chance):** The clock keeps running. Seattle burns their only timeout. Next state: 3rd down, 0 timeouts, $$t = 2$$. Win probability from here: **69.00%**.
 
-**Incomplete pass on 2nd down (40% chance):** The clock stops for free. Timeout preserved. Next state: 3rd down, 1 timeout, $t = 2$. Win probability from here: **81.00%**.
+**Incomplete pass on 2nd down (40% chance):** The clock stops for free. Timeout preserved. Next state: 3rd down, 1 timeout, $$t = 2$$. Win probability from here: **81.00%**.
 
 That's a 12 percentage point gap in the failure states. The pass has a lower chance of scoring on *this* play, but its most likely failure mode (an incompletion) leaves Seattle in a dramatically better position for the remaining plays. The preserved timeout is worth a lot when you're under 30 seconds.
 
@@ -170,7 +170,7 @@ This is the key insight: **the per-play touchdown rate is the wrong quantity to 
 
 How robust is this finding? The interception rate is the obvious parameter to stress-test, since it's the catastrophic outcome unique to passing.
 
-| INT Rate | $Q(\text{run})$ | $Q(\text{pass})$ | Optimal |
+| INT Rate | $$Q(\text{run})$$ | $$Q(\text{pass})$$ | Optimal |
 |:--------:|:----------------:|:-----------------:|:-------:|
 | 1% | 84.15% | 86.22% | Pass |
 | 3% | 84.15% | 85.26% | Pass |
@@ -187,9 +187,9 @@ On the other side, the always-run strategy only matches the optimal policy if th
 
 The model here is deliberately simplified. Real football has more nuance than 18 states and 2 actions: play-action, formation, defensive alignment, the specific personnel on the field. And the transition probabilities are stylized rather than estimated from data. But the simplification is the point. Even in a toy model, the qualitative finding is clear: **clock dynamics under time pressure can offset a large per-play advantage in touchdown probability**.
 
-The MDP framework also clarifies *why* this is so hard to see intuitively. Humans are good at comparing single-play outcomes (60% vs. 45% --- run is obviously better). We are much worse at computing multi-step expectations with branching futures and resource constraints. The value of a timeout at $t = 2$ on 3rd down doesn't pop out at you from the broadcast booth. But it's exactly what the Bellman equation captures.
+The MDP framework also clarifies *why* this is so hard to see intuitively. Humans are good at comparing single-play outcomes (60% vs. 45% --- run is obviously better). We are much worse at computing multi-step expectations with branching futures and resource constraints. The value of a timeout at $$t = 2$$ on 3rd down doesn't pop out at you from the broadcast booth. But it's exactly what the Bellman equation captures.
 
-There's a broader lesson here about **outcome bias** --- the tendency to evaluate the quality of a decision by how it turned out. The interception was a $\sim$5% event. If Butler doesn't jump the route, the pass falls incomplete, Seattle runs Lynch on 3rd down, and nobody remembers the play call. The *decision* was reasonable; the *outcome* was not. Confusing the two is one of the most persistent errors in how we think about strategy under uncertainty.
+There's a broader lesson here about **outcome bias** --- the tendency to evaluate the quality of a decision by how it turned out. The interception was a $$\sim$$5% event. If Butler doesn't jump the route, the pass falls incomplete, Seattle runs Lynch on 3rd down, and nobody remembers the play call. The *decision* was reasonable; the *outcome* was not. Confusing the two is one of the most persistent errors in how we think about strategy under uncertainty.
 
 Pete Carroll's decision was not optimal in the way that, say, a checkmate-in-three is optimal. The margin was razor-thin. But it was defensible, and the MDP analysis shows that the standard narrative --- that passing was obviously, egregiously wrong --- doesn't survive contact with even a simple quantitative model.
 

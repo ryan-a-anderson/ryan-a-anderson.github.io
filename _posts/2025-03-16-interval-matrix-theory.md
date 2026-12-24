@@ -1,4 +1,5 @@
 ---
+research: true
 title: "Notes on Interval Matrix Theory"
 date: 2025-03-16
 permalink: /posts/2025/03/interval-matrix-theory/

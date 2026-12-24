@@ -1,0 +1,17 @@
+---
+title: "Tags"
+permalink: /tags/
+section_url: /year-archive/
+description: "Blog posts by tag."
+redirect_from:
+  - /categories/
+---
+{%- assign tags = site.tags | sort %}
+{%- for t in tags %}
+<h2 id="{{ t[0] | slugify }}">{{ t[0] }}</h2>
+<ul class="dated">
+{%- for post in t[1] %}
+<li><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %Y" }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+{%- endfor %}
+</ul>
+{%- endfor %}
