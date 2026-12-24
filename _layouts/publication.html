@@ -6,6 +6,7 @@ layout: default
 <h1>{{ page.title }}</h1>
 <p>{{ page.authors }}</p>
 <p class="muted"><em>{{ page.venue }}</em>, {{ page.date | date: "%Y" }}</p>
+<p>{% for l in page.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
 </header>
 <div class="prose">
 {{ content }}

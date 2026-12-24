@@ -1,12 +1,12 @@
 # The home page and the CV both read this list.
+- name: "AI Functions, Strands Labs"
+  years: "2026"
+  url: "https://github.com/strands-labs/ai-functions"
+  text: 'I contributed two changes to this open-source library. In <a href="https://github.com/strands-labs/ai-functions/commit/a133dd7b09d33eea70ef242dc8bc82ff24c7e82f">the first change</a>, an agent counts the solutions of a large polynomial system. The agent eliminates a variable, and Lean checks the proof that the elimination is valid. <a href="https://github.com/strands-labs/ai-functions/commit/4b293e98eb631858a86360ddcc3e03702d151450">The second change</a> extends the module that connects agents to Lean.'
 - name: "M2Bench"
   years: "2026"
-  text: "A benchmark dataset that measures how well large language models solve problems in Macaulay2, a computer algebra system. This project is in progress."
-- name: "French Revolutionary Wars map"
-  years: "2026"
-  url: "https://claude.ai/artifact/6TfVcsa6jPLQim6MHMZ9bK"
-  text: "An interactive map of battles, routes and territories, which I made with Claude."
+  text: "A benchmark dataset that measures how well large language models solve problems in Macaulay2. This project is in progress."
 - name: "Macaulay2 package for matrix completion"
   years: "2025"
   url: "/rigidity-theory/"
-  text: "At the Macaulay2 workshop at Tulane University, I contributed to a package that checks whether an incomplete matrix is finitely completable up to a given rank."
+  text: "I contributed to a package that checks whether an incomplete matrix is finitely completable up to a given rank."

@@ -9,7 +9,7 @@ This repository holds the personal website of Ryan A. Anderson. GitHub Pages bui
 | Introduction on the home page | `_pages/about.md` |
 | CV | `_pages/cv.md` |
 | Publications | `_publications/` |
-| Projects (used on the home page and the CV) | `_data/projects.yml` |
+| Software and data (used on the home page and the CV) | `_data/projects.yml` |
 | Talks and posters | `_talks/` |
 | Courses (used on the Teaching page and the CV) | `_data/teaching.yml` |
 | Blog posts | `_posts/` |
@@ -17,6 +17,8 @@ This repository holds the personal website of Ryan A. Anderson. GitHub Pages bui
 | Main menu | `_data/navigation.yml` |
 
 The home page, the Research page and the CV read the talks from `_talks/`, so you add each talk only once.
+
+The home page lists the publications, the talks, the software, and each blog post that has `research: true` in its front matter.
 
 ## Math
 

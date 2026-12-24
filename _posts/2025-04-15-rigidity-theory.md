@@ -1,4 +1,5 @@
 ---
+research: true
 title: "Notes on the Rigidity Problem in Graphs"
 author: "Ryan Anderson"
 date: '2025-04-15'

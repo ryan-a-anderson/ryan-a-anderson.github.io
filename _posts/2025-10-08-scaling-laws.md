@@ -1,4 +1,5 @@
 ---
+research: true
 title: "What Is a Scaling Law? From OLS to Transformers"
 date: 2025-10-08
 author: "Ryan A. Anderson"

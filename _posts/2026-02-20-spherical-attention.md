@@ -1,4 +1,5 @@
 ---
+research: true
 title: "Attention on the Sphere"
 date: 2026-02-20
 author: "Ryan A. Anderson"

@@ -40,6 +40,7 @@ h4,h5,h6{margin:28px 0 8px;font-size:20px;font-weight:600}
 main>h1{margin-bottom:28px}
 main>h1+h2{margin-top:36px}
 .pub p{margin-bottom:14px}
+.pub+.pub{margin-top:32px}
 ul.dated,ul.plain,ul.courses{margin:0 0 14px;padding:0;list-style:none}
 ul.dated li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:0 20px;margin-bottom:8px}
 ul.plain li{margin-bottom:8px}

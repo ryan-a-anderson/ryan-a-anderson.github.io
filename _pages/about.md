@@ -7,6 +7,9 @@ redirect_from:
   - /about.html
 ---
 
-I am a PhD candidate in Statistics and Data Science at UCLA, and my advisor is [Guido Montúfar](https://www.math.ucla.edu/~montufar/). I study the geometry of reinforcement learning problems in which the agent cannot observe the full state. My work uses real algebraic geometry and symbolic computation in Macaulay2.
+I am a PhD candidate in Statistics at UCLA, and my advisor is [Guido Montúfar](https://www.math.ucla.edu/~montufar/). I am also an Applied Scientist Intern at Amazon Web Services (AWS).
 
-Before the PhD, I worked at DoorDash, Bridgewater Associates, and Goldman Sachs. I studied mathematics and history at the University of Pennsylvania.
+I use algebra and geometry to study machine learning. My recent work covers two topics:
+
+- **Geometry of reinforcement learning.** I describe the set of value functions that an agent can reach when it cannot observe the full state. The shape of this set affects how a policy can be optimized.
+- **AI agents for computational algebra.** I study how agents find and reuse structure when they solve systems of polynomial equations. In this setting, a program can check every answer.
