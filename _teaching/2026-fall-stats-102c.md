@@ -8,4 +8,10 @@ date: 2026-10-01
 location: "Los Angeles, California"
 ---
 
-Teaching assistant for STATS 102C, "Introduction to Monte Carlo Methods," at the UCLA Department of Statistics and Data Science (Fall 2026). I led discussion sections and wrote discussion notes in R Markdown. The notes include worked examples of the Metropolis–Hastings algorithm and Gibbs sampling.
+I led discussion sections for STATS 102C, "Introduction to Monte Carlo Methods," at UCLA in Fall 2026. I wrote these notes for the discussions. Each note combines the theory with worked examples in R.
+
+{% assign notes = site.teaching | where: "course", "STATS 102C" | sort: "discussion" %}
+<ul class="dated">
+{% for n in notes %}<li><span class="muted">Disc {{ n.discussion }}</span><a href="{{ n.url | relative_url }}">{{ n.title }}</a></li>
+{% endfor %}<li><span class="muted">Disc 11</span><span><a href="{{ '/files/stats-102c/stats102c_disc11.pdf' | relative_url }}">Metropolis–Hastings Examples, Gibbs Sampling, and Autocorrelation</a> (PDF)</span></li>
+</ul>

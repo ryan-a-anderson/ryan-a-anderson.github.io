@@ -12,6 +12,7 @@ This repository holds the personal website of Ryan A. Anderson. GitHub Pages bui
 | Software and data (used on the home page and the CV) | `_data/projects.yml` |
 | Talks and posters | `_talks/` |
 | Courses (used on the Teaching page and the CV) | `_data/teaching.yml` |
+| Notes for STATS 102C | `_teaching/stats-102c-disc-*.md`, with the R Markdown files in `files/stats-102c/` |
 | Blog posts | `_posts/` |
 | Course notes | `_portfolio/` |
 | Main menu | `_data/navigation.yml` |

@@ -4,6 +4,7 @@ permalink: /portfolio/
 description: "Course notes on reinforcement learning, statistics, numerical analysis and real analysis."
 ---
 {%- assign notes = site.portfolio | sort: "date" | reverse %}
+<p>These are my notes from courses that I took. My <a href="/teaching/2026-fall-stats-102c">notes on Monte Carlo methods</a> are from a course that I taught.</p>
 <ul class="dated">
 {%- for n in notes %}
 <li><time datetime="{{ n.date | date: '%Y-%m-%d' }}">{{ n.date | date: "%b %Y" }}</time><a href="{{ n.url | relative_url }}">{{ n.title }}</a></li>

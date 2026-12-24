@@ -7,7 +7,7 @@ redirect_from:
   - /about.html
 ---
 
-I am a PhD candidate in Statistics at UCLA, and my advisor is [Guido Montúfar](https://www.math.ucla.edu/~montufar/). I am also an Applied Scientist Intern at Amazon Web Services (AWS).
+I am a PhD candidate in Statistics at UCLA, and my advisor is [Guido Montúfar](https://www.math.ucla.edu/~montufar/). In 2026 I was an Applied Scientist Intern at Amazon Web Services (AWS).
 
 I use algebra and geometry to study machine learning. My recent work covers two topics:
 

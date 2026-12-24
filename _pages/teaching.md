@@ -8,6 +8,10 @@ I have been a teaching assistant in the UCLA Department of Statistics and Data S
 
 {% include courses.html %}
 
+## Notes for STATS 102C
+
+I wrote [discussion notes on Monte Carlo methods](/teaching/2026-fall-stats-102c) with worked examples in R. The topics include rejection sampling, importance sampling, Markov chains, Metropolis–Hastings, and Gibbs sampling.
+
 ## Student comments
 
 These comments are from students in STATS 102A in Winter 2026.

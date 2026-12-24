@@ -23,12 +23,12 @@ BA. Major in Mathematics, second major in History
 
 ## Research experience
 
-**Amazon Web Services (AWS)**, New York, July 2026 to present
+**Amazon Web Services (AWS)**, New York, July to December 2026
 Applied Scientist Intern, AI Fundamental Research
 {: .entry}
 
-- Lead a project on agents that learn continually in domains with verifiable answers. The applications are faster and cheaper methods for convex optimization and computational algebraic geometry.
-- Contributed to AI Functions, an open-source library from Strands Labs. The contributions connect agents to Lean, so that Lean can check the proofs that the agents write.
+- Led a project on agents that learned continually in domains with verifiable answers. The applications were faster and cheaper methods for convex optimization and computational algebraic geometry.
+- Contributed to AI Functions, an open-source library from Strands Labs. These contributions let Lean check the proofs that agents write.
 
 **Zuse Institute Berlin**, Freie Universität Berlin, Summer 2023
 Graduate Student Researcher, G-RIPS program
